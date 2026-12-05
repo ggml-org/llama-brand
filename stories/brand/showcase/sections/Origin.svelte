@@ -122,10 +122,11 @@
 		color: var(--ink);
 	}
 
-	/* tall enough that the whole animation gets its scroll: about 55vh of pin travel per second of the
-	   original clock */
+	/* tall enough that the whole animation gets its scroll: about 67vh of pin travel per second of the
+	   original clock, and 50 to 110vh between two of the snap's stops — room enough for each settled
+	   stage to be read before the next one pulls the scroll along */
 	.origin.pinned {
-		height: 520vh;
+		height: 600vh;
 	}
 
 	.pin {
