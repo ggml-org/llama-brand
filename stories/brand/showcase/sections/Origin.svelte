@@ -68,19 +68,26 @@
 			if (bestD > 24) window.scrollTo({ top: best, behavior: 'smooth' });
 		};
 
+		// the timer is the fallback; where the browser has scrollend, it fires the moment the scrolling —
+		// trackpad momentum included — truly stops, which is a truer "at rest" than any delay
+		const hasScrollEnd = 'onscrollend' in window;
 		const onScroll = () => {
 			if (!frame) frame = requestAnimationFrame(update);
+			if (hasScrollEnd) return;
 			clearTimeout(idle);
-			idle = setTimeout(snap, 260);
+			idle = setTimeout(snap, 220);
 		};
+		const onScrollEnd = () => snap();
 
 		update();
 		window.addEventListener('scroll', onScroll, { passive: true });
 		window.addEventListener('resize', onScroll, { passive: true });
+		if (hasScrollEnd) window.addEventListener('scrollend', onScrollEnd);
 
 		return () => {
 			window.removeEventListener('scroll', onScroll);
 			window.removeEventListener('resize', onScroll);
+			if (hasScrollEnd) window.removeEventListener('scrollend', onScrollEnd);
 			if (frame) cancelAnimationFrame(frame);
 			clearTimeout(idle);
 		};
