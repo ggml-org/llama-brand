@@ -27,6 +27,7 @@ const preview: Preview = {
 			storySort: {
 				order: [
 					'Introduction',
+					'Showcase',
 					'Agents',
 					['Brand guidelines'],
 					'Brand',

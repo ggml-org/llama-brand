@@ -1,0 +1,425 @@
+/*
+ * The scroll showcase's colours and motion system. The grounds and the accent come from the brand's tokens
+ * (css/colors.css); everything here is the page's own chrome.
+ *
+ * Motion is CSS scroll-driven animations first (animation-timeline: view(), named view timelines on the pinned
+ * sections, scroll() for the reading progress), per https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
+ * Animation_triggers/Using_scroll-triggered_animations. Browsers without support (Firefox today) fall back to
+ * the @supports not block below: lib/motion.ts marks [data-reveal] elements [data-inview] and fills --p on the
+ * pinned section, and the transitions there play the same story. Everything the page says is visible with all
+ * of this off — the animations only ever move content that is already on screen.
+ */
+
+.showcase {
+	--mono: 'Llama Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+	--sans: 'Llama Sans', var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+
+	/* the page's ink on the dark grounds; a section on a light ground inverts these */
+	--ink: var(--brand-light);
+	--muted: color-mix(in oklab, var(--brand-light) 62%, transparent);
+	--hairline: color-mix(in oklab, var(--brand-light) 14%, transparent);
+
+	position: relative;
+	background: var(--brand-ink);
+	color: var(--ink);
+	font-family: var(--sans);
+	text-wrap: pretty;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* a section that inverts the page: a light ground with dark ink */
+.showcase .on-light {
+	--ink: var(--brand-ink);
+	--muted: color-mix(in oklab, var(--brand-ink) 62%, transparent);
+	--hairline: color-mix(in oklab, var(--brand-ink) 12%, transparent);
+	background: var(--brand-light);
+	color: var(--ink);
+}
+
+/* the small uppercase label every section opens with */
+.showcase .kicker {
+	margin: 0;
+	color: var(--muted);
+	font: 500 12px/1.4 var(--mono);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.showcase .kicker b {
+	color: var(--art-cinder);
+	font-weight: 500;
+}
+
+/* the big statements: Llama Sans Bold, tight, per BRAND.md */
+.showcase h1,
+.showcase h2 {
+	margin: 0;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 0.98;
+	text-wrap: balance;
+}
+
+.showcase h1 {
+	font-size: clamp(44px, 9vw, 120px);
+}
+
+.showcase h2 {
+	font-size: clamp(34px, 6vw, 84px);
+}
+
+.showcase .lede {
+	max-width: 34em;
+	margin: 0;
+	color: var(--muted);
+	font-size: clamp(16px, 1.6vw, 20px);
+	line-height: 1.45;
+}
+
+/*
+ * The reading progress: a cinder hairline across the top. With scroll timelines it is driven by scroll(root);
+ * without them, lib/motion.ts fills --read.
+ */
+.showcase .read-progress {
+	position: fixed;
+	inset: 0 0 auto 0;
+	z-index: 30;
+	height: 2px;
+	background: var(--art-cinder);
+	transform-origin: 0 0;
+	scale: var(--read, 0) 1;
+	pointer-events: none;
+}
+
+/*
+ * The chapter dots, fixed at the right. They sit over grounds that alternate dark and light, so they blend:
+ * white lines under `difference` read on either, and the active chapter stretches into a longer tick.
+ */
+.showcase .dots {
+	position: fixed;
+	top: 50%;
+	right: 18px;
+	z-index: 30;
+	display: grid;
+	gap: 12px;
+	translate: 0 -50%;
+	mix-blend-mode: difference;
+}
+
+.showcase .dots a {
+	display: block;
+	width: 14px;
+	height: 2px;
+	border-radius: 1px;
+	background: rgb(255 255 255 / 0.4);
+	transition:
+		width 0.3s,
+		background 0.3s;
+}
+
+.showcase .dots a[data-active] {
+	width: 28px;
+	background: #fff;
+}
+
+@media (width < 760px) {
+	.showcase .dots {
+		display: none;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Scroll-driven animations (Chromium, Safari 26+)
+ * ------------------------------------------------------------------------- */
+@supports (animation-timeline: view()) {
+	/* the reveal: content settles as it enters, from below or from the side */
+	@keyframes reveal-in {
+		from {
+			opacity: 0;
+			translate: var(--reveal-x, 0) var(--reveal-rise, 36px);
+		}
+	}
+
+	.showcase [data-reveal] {
+		animation: reveal-in linear both;
+		animation-timeline: view();
+		animation-range: entry 0% entry 55%;
+	}
+
+	/* stagger: each step of a group starts a little later in the entry */
+	.showcase [data-reveal].r2 {
+		animation-range: entry 8% entry 62%;
+	}
+	.showcase [data-reveal].r3 {
+		animation-range: entry 16% entry 70%;
+	}
+	.showcase [data-reveal].r4 {
+		animation-range: entry 24% entry 78%;
+	}
+	.showcase [data-reveal].r5 {
+		animation-range: entry 32% entry 86%;
+	}
+
+	/* the reading progress rides the root scroller */
+	@keyframes read {
+		from {
+			scale: 0 1;
+		}
+		to {
+			scale: 1 1;
+		}
+	}
+
+	.showcase .read-progress {
+		animation: read linear both;
+		animation-timeline: scroll(root block);
+	}
+
+	/* the hero's mark and watermark drift up and apart as the hero exits */
+	@keyframes hero-mark-out {
+		to {
+			translate: 0 -14vh;
+			opacity: 0;
+		}
+	}
+
+	.showcase .hero .mark {
+		animation: hero-mark-out linear both;
+		animation-timeline: view();
+		animation-range: exit 0% exit 90%;
+	}
+
+	@keyframes hero-watermark-out {
+		to {
+			translate: 0 10vh;
+		}
+	}
+
+	.showcase .hero .watermark {
+		animation: hero-watermark-out linear both;
+		animation-timeline: view();
+		animation-range: exit 0% exit 100%;
+	}
+
+	/*
+	 * The pinned blueprint: .mark is 320vh tall with a sticky viewport inside, so its view timeline's `contain`
+	 * range runs exactly across the pin. The construction draws itself in phases, then the blades fill.
+	 */
+	.showcase .mark-section {
+		view-timeline: --mark block;
+	}
+
+	@keyframes draw {
+		from {
+			stroke-dashoffset: 1;
+		}
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+
+	@keyframes appear {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	.showcase .bp {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 0;
+	}
+
+	.showcase .bp-shared {
+		animation: draw linear both;
+		animation-timeline: --mark;
+		animation-range: contain 0% contain 12%;
+	}
+	.showcase .bp-upper {
+		animation: draw linear both;
+		animation-timeline: --mark;
+		animation-range: contain 7% contain 19%;
+	}
+	.showcase .bp-lower {
+		animation: draw linear both;
+		animation-timeline: --mark;
+		animation-range: contain 14% contain 26%;
+	}
+	.showcase .bp-split {
+		animation: draw linear both;
+		animation-timeline: --mark;
+		animation-range: contain 22% contain 32%;
+	}
+	.showcase .bp-corner {
+		animation: draw linear both;
+		animation-timeline: --mark;
+		animation-range: contain 28% contain 42%;
+	}
+	.showcase .bp-label {
+		animation: appear linear both;
+		animation-timeline: --mark;
+		animation-range: contain 34% contain 44%;
+	}
+	.showcase .bp-blade {
+		animation: appear linear both;
+		animation-timeline: --mark;
+		animation-range: contain 48% contain 62%;
+	}
+
+	/* the covers drift past at two speeds */
+	@keyframes drift {
+		from {
+			translate: 0 var(--drift, 5vh);
+		}
+		to {
+			translate: 0 calc(var(--drift, 5vh) * -1);
+		}
+	}
+
+	.showcase .cover {
+		animation: drift linear both;
+		animation-timeline: view();
+		animation-range: entry 0% exit 100%;
+	}
+}
+
+/*
+ * Fallback for browsers without scroll timelines: the same story with transitions. lib/motion.ts adds
+ * [data-inview] to [data-reveal] elements once, and fills --p (0..1 across the pin) on [data-progress] sections.
+ */
+@supports not (animation-timeline: view()) {
+	.showcase [data-reveal] {
+		opacity: 0;
+		translate: var(--reveal-x, 0) var(--reveal-rise, 36px);
+		transition:
+			opacity 0.8s cubic-bezier(0.2, 0.6, 0.2, 1),
+			translate 0.8s cubic-bezier(0.2, 0.6, 0.2, 1);
+	}
+
+	.showcase [data-reveal].r2 {
+		transition-delay: 0.08s;
+	}
+	.showcase [data-reveal].r3 {
+		transition-delay: 0.16s;
+	}
+	.showcase [data-reveal].r4 {
+		transition-delay: 0.24s;
+	}
+	.showcase [data-reveal].r5 {
+		transition-delay: 0.32s;
+	}
+
+	.showcase [data-reveal][data-inview] {
+		opacity: 1;
+		translate: 0 0;
+	}
+
+	/* the blueprint draws itself from --p, in the same phases as above */
+	.showcase .bp {
+		stroke-dasharray: 1;
+	}
+	.showcase .bp-shared {
+		stroke-dashoffset: calc(1 - clamp(0, var(--p, 0) * 8, 1));
+	}
+	.showcase .bp-upper {
+		stroke-dashoffset: calc(1 - clamp(0, (var(--p, 0) - 0.07) * 8, 1));
+	}
+	.showcase .bp-lower {
+		stroke-dashoffset: calc(1 - clamp(0, (var(--p, 0) - 0.14) * 8, 1));
+	}
+	.showcase .bp-split {
+		stroke-dashoffset: calc(1 - clamp(0, (var(--p, 0) - 0.22) * 10, 1));
+	}
+	.showcase .bp-corner {
+		stroke-dashoffset: calc(1 - clamp(0, (var(--p, 0) - 0.28) * 7, 1));
+	}
+	.showcase .bp-label,
+	.showcase .bp-blade {
+		opacity: clamp(0, (var(--p, 0) - 0.4) * 8, 1);
+	}
+}
+
+/* the blades of the mark, as the hero assembles them on load: each slides in along the shared edge it will meet
+ * (the edge runs at 60° from vertical, so the offsets are (±90, ∓156) user units for a 180-unit slide) */
+@keyframes blade-upper {
+	from {
+		translate: 90px -156px;
+		opacity: 0;
+	}
+}
+
+@keyframes blade-lower {
+	from {
+		translate: -90px 156px;
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.showcase .blade-upper {
+		animation: blade-upper 1.1s cubic-bezier(0.2, 0.6, 0.2, 1) 0.15s both;
+	}
+
+	.showcase .blade-lower {
+		animation: blade-lower 1.1s cubic-bezier(0.2, 0.6, 0.2, 1) 0.3s both;
+	}
+}
+
+/* the scroll cue: a line that draws itself down, then lets go, on a loop */
+@keyframes cue {
+	0% {
+		scale: 1 0;
+		transform-origin: 0 0;
+	}
+	45% {
+		scale: 1 1;
+		transform-origin: 0 0;
+	}
+	55% {
+		scale: 1 1;
+		transform-origin: 0 100%;
+	}
+	100% {
+		scale: 1 0;
+		transform-origin: 0 100%;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.showcase .cue i {
+		animation: cue 2.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+	}
+}
+
+/* the caret of the command line */
+@keyframes caret {
+	50% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.showcase .caret {
+		animation: caret 1.1s steps(1) infinite;
+	}
+}
+
+/*
+ * Reduced motion: every scroll animation and load animation is off, and everything is simply there. The base
+ * styles above are all final states, so `animation: none` lands the page in its finished composition.
+ */
+@media (prefers-reduced-motion: reduce) {
+	.showcase *,
+	.showcase *::before,
+	.showcase *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	.showcase [data-reveal] {
+		opacity: 1;
+		translate: none;
+	}
+}
