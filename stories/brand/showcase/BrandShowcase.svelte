@@ -1,14 +1,16 @@
 <script lang="ts">
-	// The page: seven chapters on one scroll — the hero, the pinned blueprint, the lockups, the stacked grounds,
-	// the type, the real files and the outro — with a cinder reading-progress hairline and chapter dots.
-	// All motion is CSS scroll-driven (see lib/showcase.css); lib/motion.ts only tracks the active chapter,
-	// and plays the fallback where scroll timelines do not exist.
+	// The page: eight chapters on one scroll — the hero, the origin (the logo overview's own animation, scrolled),
+	// the pinned blueprint, the lockups, the stacked grounds, the type, the real files and the outro — with a
+	// cinder reading-progress hairline and chapter dots. All motion is CSS scroll-driven (see lib/showcase.css),
+	// except the origin, whose morph needs a number and rides the scroll directly (see sections/Origin.svelte);
+	// lib/motion.ts tracks the active chapter and plays the fallback where scroll timelines do not exist.
 	import '../../../css/colors.css';
 	import '../fonts/fonts.css';
 	import './lib/showcase.css';
 	import { onMount } from 'svelte';
 	import { initScrollShowcase } from './lib/motion';
 	import Hero from './sections/Hero.svelte';
+	import Origin from './sections/Origin.svelte';
 	import Mark from './sections/Mark.svelte';
 	import Lockups from './sections/Lockups.svelte';
 	import Grounds from './sections/Grounds.svelte';
@@ -18,6 +20,7 @@
 
 	const chapters = [
 		{ id: 'overture', label: 'Overture' },
+		{ id: 'origin', label: 'The origin' },
 		{ id: 'mark', label: 'The mark' },
 		{ id: 'lockups', label: 'Lockups' },
 		{ id: 'grounds', label: 'Grounds' },
@@ -60,6 +63,7 @@
 	</nav>
 
 	<Hero />
+	<Origin />
 	<Mark />
 	<Lockups />
 	<Grounds />

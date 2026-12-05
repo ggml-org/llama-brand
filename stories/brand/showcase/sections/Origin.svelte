@@ -1,0 +1,149 @@
+<script lang="ts">
+	// The origin, scrolled: the logo overview's own animation — "llama.cpp" closing in on its ".cpp", the p's
+	// turning into +'s, the middle + of "C++" growing into the plus, the L left inside it, the bolt striking, the
+	// 30° lean, the grid, the two wheels softening the corners, the fill — driven by the scroll instead of a
+	// clock. The chapter is pinned for the whole animation, so the page cannot reach the sections after it
+	// until the icon has been drawn.
+	//
+	// The stage is the Logo Overview's own Blueprint component with its clock taken away (autoplay and controls
+	// off); this section only feeds it t and captions the step. The scroll runs to the end of the Fill step —
+	// the filled icon — and the next chapter, the construction, picks up from "and this is how it is built".
+	import '../../logo-showcase/lib/styles/logo.css';
+	import Blueprint from '../../logo-showcase/lib/components/Blueprint.svelte';
+	import { STEP, steps, stepAt } from '../../logo-showcase/lib/origin';
+	import { onMount } from 'svelte';
+
+	// the scroll runs to just past the fill, before the blueprint step takes over
+	const FILL_END = steps[STEP.Fill].to + 0.1;
+
+	let t = $state(0);
+	let section = $state<HTMLElement>();
+	let reduced = $state(false);
+
+	onMount(() => {
+		reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (reduced) {
+			// no pin, no scroll-driven clock: the finished icon, simply there
+			t = FILL_END;
+			return;
+		}
+
+		let frame = 0;
+		const update = () => {
+			frame = 0;
+			const rect = section!.getBoundingClientRect();
+			const p = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - window.innerHeight)));
+			t = p * FILL_END;
+		};
+		const onScroll = () => {
+			if (!frame) frame = requestAnimationFrame(update);
+		};
+
+		update();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll, { passive: true });
+
+		return () => {
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
+			if (frame) cancelAnimationFrame(frame);
+		};
+	});
+
+	const step = $derived(stepAt(t));
+	const current = $derived(steps[step]);
+</script>
+
+<section
+	class="origin on-light"
+	id="origin"
+	data-chapter="origin"
+	bind:this={section}
+	class:pinned={!reduced}
+	aria-label="The origin of the mark"
+>
+	<div class="pin">
+		<div class="stage">
+			<Blueprint {t} autoplay={false} controls={false} />
+		</div>
+
+		<p class="caption" aria-live="polite">
+			{#key current.name}
+				<span class="cap"><b>{current.name}.</b> {current.note}</span>
+			{/key}
+		</p>
+	</div>
+</section>
+
+<style>
+	/* tall enough that the whole animation gets its scroll: about 55vh of pin travel per second of the
+	   original clock */
+	.origin.pinned {
+		height: 520vh;
+	}
+
+	.pin {
+		display: grid;
+		align-content: center;
+		gap: clamp(18px, 3vh, 32px);
+		height: 100vh;
+		padding: 0 clamp(24px, 6vw, 96px);
+	}
+
+	.origin.pinned .pin {
+		position: sticky;
+		top: 0;
+	}
+
+	/* the stage card keeps the overview's own framing; the drawing inside keeps its aspect and fits the pin */
+	.stage {
+		display: grid;
+		justify-items: center;
+		min-height: 0;
+	}
+
+	.stage :global(.hero) {
+		width: fit-content;
+		max-width: 100%;
+		margin: 0 auto;
+	}
+
+	.stage :global(svg) {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		height: min(70vh, 640px);
+	}
+
+	.caption {
+		justify-self: center;
+		max-width: 62ch;
+		margin: 0;
+		color: var(--muted);
+		font-size: clamp(14px, 1.4vw, 17px);
+		line-height: 1.5;
+		text-align: center;
+	}
+
+	.caption b {
+		color: var(--art-cinder);
+		font-weight: 600;
+	}
+
+	@keyframes caption-in {
+		from {
+			opacity: 0;
+			translate: 0 8px;
+		}
+	}
+
+	.caption .cap {
+		animation: caption-in 0.45s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.caption .cap {
+			animation: none;
+		}
+	}
+</style>
