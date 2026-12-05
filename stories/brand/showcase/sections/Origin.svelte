@@ -68,26 +68,22 @@
 			if (bestD > 24) window.scrollTo({ top: best, behavior: 'smooth' });
 		};
 
-		// the timer is the fallback; where the browser has scrollend, it fires the moment the scrolling —
-		// trackpad momentum included — truly stops, which is a truer "at rest" than any delay
-		const hasScrollEnd = 'onscrollend' in window;
+		// an idle timer, not scrollend: scrollend fires after every wheel batch, mid-scroll, and snapping on
+		// it would yank the page back to the stop behind while the user is still scrolling; a gap of
+		// scroll silence is the truer "at rest"
 		const onScroll = () => {
 			if (!frame) frame = requestAnimationFrame(update);
-			if (hasScrollEnd) return;
 			clearTimeout(idle);
-			idle = setTimeout(snap, 220);
+			idle = setTimeout(snap, 260);
 		};
-		const onScrollEnd = () => snap();
 
 		update();
 		window.addEventListener('scroll', onScroll, { passive: true });
 		window.addEventListener('resize', onScroll, { passive: true });
-		if (hasScrollEnd) window.addEventListener('scrollend', onScrollEnd);
 
 		return () => {
 			window.removeEventListener('scroll', onScroll);
 			window.removeEventListener('resize', onScroll);
-			if (hasScrollEnd) window.removeEventListener('scrollend', onScrollEnd);
 			if (frame) cancelAnimationFrame(frame);
 			clearTimeout(idle);
 		};
