@@ -175,32 +175,6 @@
 		animation-timeline: scroll(root block);
 	}
 
-	/* the hero's mark and watermark drift up and apart as the hero exits */
-	@keyframes hero-mark-out {
-		to {
-			translate: 0 -14vh;
-			opacity: 0;
-		}
-	}
-
-	.showcase .hero .mark {
-		animation: hero-mark-out linear both;
-		animation-timeline: view();
-		animation-range: exit 0% exit 90%;
-	}
-
-	@keyframes hero-watermark-out {
-		to {
-			translate: 0 10vh;
-		}
-	}
-
-	.showcase .hero .watermark {
-		animation: hero-watermark-out linear both;
-		animation-timeline: view();
-		animation-range: exit 0% exit 100%;
-	}
-
 	/*
 	 * The pinned blueprint: .mark is 320vh tall with a sticky viewport inside, so its view timeline's `contain`
 	 * range runs exactly across the pin. The construction draws itself in phases, then the blades fill.
@@ -338,73 +312,6 @@
 	.showcase .bp-label,
 	.showcase .bp-blade {
 		opacity: clamp(0, (var(--p, 0) - 0.4) * 8, 1);
-	}
-}
-
-/* the blades of the mark, as the hero assembles them on load: each slides in along the shared edge it will meet
- * (the edge runs at 60° from vertical, so the offsets are (±90, ∓156) user units for a 180-unit slide) */
-/* the end states are explicit: the blades wait hidden until the hero is seen, and the animation's implicit
-   `to` would otherwise settle them back onto that hidden base */
-@keyframes blade-upper {
-	from {
-		translate: 90px -156px;
-		opacity: 0;
-	}
-	to {
-		translate: 0 0;
-		opacity: 1;
-	}
-}
-
-@keyframes blade-lower {
-	from {
-		translate: -90px 156px;
-		opacity: 0;
-	}
-	to {
-		translate: 0 0;
-		opacity: 1;
-	}
-}
-
-/* the blades assemble once the hero is on screen (the hero is not the first section any more), and stay */
-@media (prefers-reduced-motion: no-preference) {
-	.showcase .hero .mark .blade {
-		opacity: 0;
-	}
-
-	.showcase .hero .mark.played .blade-upper {
-		animation: blade-upper 1.1s cubic-bezier(0.2, 0.6, 0.2, 1) 0.15s both;
-	}
-
-	.showcase .hero .mark.played .blade-lower {
-		animation: blade-lower 1.1s cubic-bezier(0.2, 0.6, 0.2, 1) 0.3s both;
-	}
-}
-
-/* the scroll cue: a line that draws itself down, then lets go, on a loop */
-@keyframes cue {
-	0% {
-		scale: 1 0;
-		transform-origin: 0 0;
-	}
-	45% {
-		scale: 1 1;
-		transform-origin: 0 0;
-	}
-	55% {
-		scale: 1 1;
-		transform-origin: 0 100%;
-	}
-	100% {
-		scale: 1 0;
-		transform-origin: 0 100%;
-	}
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.showcase .cue i {
-		animation: cue 2.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
 	}
 }
 
