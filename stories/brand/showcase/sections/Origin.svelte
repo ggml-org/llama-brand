@@ -8,6 +8,9 @@
 	// The stage is the Logo Overview's own Blueprint component with its clock taken away (autoplay and controls
 	// off); this section only feeds it t and captions the step. The scroll runs to the end of the Fill step —
 	// the filled icon — and the next chapter, the construction, picks up from "and this is how it is built".
+	//
+	// The scroll also snaps to rest: between the stops below the morph is always mid-thought, so when the
+	// scrolling stops, the page eases to the nearest one and the banner is never left half-drawn.
 	import '../../logo-showcase/lib/styles/logo.css';
 	import Blueprint from '../../logo-showcase/lib/components/Blueprint.svelte';
 	import { STEP, steps, stepAt } from '../../logo-showcase/lib/origin';
@@ -15,6 +18,10 @@
 
 	// the scroll runs to just past the fill, before the blueprint step takes over
 	const FILL_END = steps[STEP.Fill].to + 0.1;
+
+	// the stages the scroll may rest on: t values at which the drawing has settled — the wordmark, c++, the
+	// grown plus, the L, the lean, the grid, the softened corners and the filled icon
+	const STOPS = [0, 1.6, 2.4, 3.85, 5.17, 5.9, 6.9, FILL_END];
 
 	let t = $state(0);
 	let section = $state<HTMLElement>();
@@ -29,14 +36,42 @@
 		}
 
 		let frame = 0;
+		let idle = 0;
 		const update = () => {
 			frame = 0;
 			const rect = section!.getBoundingClientRect();
 			const p = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - window.innerHeight)));
 			t = p * FILL_END;
 		};
+
+		// when the scrolling stops inside the pin, ease to the nearest settled stage; the smooth scroll this
+		// starts re-fires onScroll, and the next idle pass finds us there and leaves us be
+		const snap = () => {
+			idle = 0;
+			const el = section!;
+			const rect = el.getBoundingClientRect();
+			const start = rect.top + window.scrollY;
+			const travel = el.offsetHeight - window.innerHeight;
+			const y = window.scrollY;
+			if (y < start - 2 || y > start + travel + 2) return;
+
+			let best = start;
+			let bestD = Infinity;
+			for (const s of STOPS) {
+				const target = start + (s / FILL_END) * travel;
+				const d = Math.abs(y - target);
+				if (d < bestD) {
+					bestD = d;
+					best = target;
+				}
+			}
+			if (bestD > 24) window.scrollTo({ top: best, behavior: 'smooth' });
+		};
+
 		const onScroll = () => {
 			if (!frame) frame = requestAnimationFrame(update);
+			clearTimeout(idle);
+			idle = setTimeout(snap, 260);
 		};
 
 		update();
@@ -47,6 +82,7 @@
 			window.removeEventListener('scroll', onScroll);
 			window.removeEventListener('resize', onScroll);
 			if (frame) cancelAnimationFrame(frame);
+			clearTimeout(idle);
 		};
 	});
 
