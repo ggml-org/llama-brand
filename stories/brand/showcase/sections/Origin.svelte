@@ -55,7 +55,7 @@
 </script>
 
 <section
-	class="origin on-light"
+	class="origin"
 	id="origin"
 	data-chapter="origin"
 	bind:this={section}
@@ -76,6 +76,16 @@
 </section>
 
 <style>
+	/* the origin follows the viewer's colour mode: the logo showcase's own tokens, light and dark alike, and the
+	   stage card takes the section's ground so the drawing sits on the page rather than on a panel */
+	.origin {
+		--ink: var(--l-ink);
+		--muted: var(--l-muted);
+		--hairline: color-mix(in oklab, var(--l-ink) 14%, transparent);
+		background: var(--l-bg);
+		color: var(--ink);
+	}
+
 	/* tall enough that the whole animation gets its scroll: about 55vh of pin travel per second of the
 	   original clock */
 	.origin.pinned {
@@ -102,10 +112,13 @@
 		min-height: 0;
 	}
 
+	/* the card's own ground and border step aside: the drawing sits on the section's ground, with no frame */
 	.stage :global(.hero) {
 		width: fit-content;
 		max-width: 100%;
 		margin: 0 auto;
+		background: var(--l-bg);
+		border: 0;
 	}
 
 	.stage :global(svg) {

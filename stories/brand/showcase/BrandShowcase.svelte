@@ -1,6 +1,7 @@
 <script lang="ts">
-	// The page: eight chapters on one scroll — the hero, the origin (the logo overview's own animation, scrolled),
-	// the pinned blueprint, the lockups, the stacked grounds, the type, the real files and the outro — with a
+	// The page: eight chapters on one scroll — the origin (the logo overview's own animation, scrolled, in the
+	// viewer's colour mode), the hero, the pinned blueprint, the lockups, the stacked grounds, the type, the real
+	// files and the outro — with a
 	// cinder reading-progress hairline and chapter dots. All motion is CSS scroll-driven (see lib/showcase.css),
 	// except the origin, whose morph needs a number and rides the scroll directly (see sections/Origin.svelte);
 	// lib/motion.ts tracks the active chapter and plays the fallback where scroll timelines do not exist.
@@ -19,8 +20,8 @@
 	import Outro from './sections/Outro.svelte';
 
 	const chapters = [
-		{ id: 'overture', label: 'Overture' },
 		{ id: 'origin', label: 'The origin' },
+		{ id: 'overture', label: 'Overture' },
 		{ id: 'mark', label: 'The mark' },
 		{ id: 'lockups', label: 'Lockups' },
 		{ id: 'grounds', label: 'Grounds' },
@@ -62,8 +63,8 @@
 		{/each}
 	</nav>
 
-	<Hero />
 	<Origin />
+	<Hero />
 	<Mark />
 	<Lockups />
 	<Grounds />

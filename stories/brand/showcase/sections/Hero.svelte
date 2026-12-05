@@ -1,13 +1,40 @@
 <script lang="ts">
 	// The overture: the mark assembles itself on load — the two blades slide in along the shared edge they meet
 	// on — over a watermark of the same icon drifting the other way as the hero scrolls out.
+	import { onMount } from 'svelte';
+
 	const UPPER_BLADE =
 		'M240 392H0L199.602 46.0254C216.032 17.5463 246.411 3.25756e-05 279.29 0H466.154L240 392Z';
 	const LOWER_BLADE =
 		'M600 392L504.249 558L504.137 557.929C487.252 584.069 458.193 600 426.864 600H120L240 392H600Z';
+
+	// the hero is no longer the first thing on the page, so the blades wait for it to be seen before they
+	// assemble; once played, they stay
+	let section = $state<HTMLElement>();
+	let played = $state(false);
+
+	onMount(() => {
+		const io = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((e) => e.isIntersecting)) {
+					played = true;
+					io.disconnect();
+				}
+			},
+			{ threshold: 0.35 }
+		);
+		io.observe(section!);
+		return () => io.disconnect();
+	});
 </script>
 
-<section class="hero" id="overture" data-chapter="overture" aria-label="Overture">
+<section
+	class="hero"
+	id="overture"
+	data-chapter="overture"
+	bind:this={section}
+	aria-label="Overture"
+>
 	<div class="stripes" aria-hidden="true"></div>
 
 	<svg class="watermark" viewBox="0 0 600 600" aria-hidden="true">
@@ -18,7 +45,7 @@
 	<div class="hero-inner">
 		<p class="kicker" data-reveal>ggml<b>·</b>org — the Llama brand</p>
 
-		<svg class="mark" viewBox="0 0 600 600" role="img" aria-label="The Llama icon">
+		<svg class="mark" class:played viewBox="0 0 600 600" role="img" aria-label="The Llama icon">
 			<path class="blade blade-upper" d={UPPER_BLADE} fill="currentColor" />
 			<path class="blade blade-lower" d={LOWER_BLADE} fill="currentColor" />
 		</svg>
