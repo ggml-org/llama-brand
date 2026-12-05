@@ -115,7 +115,14 @@
 		height: min(70vh, 640px);
 	}
 
+	/* the caption's box is reserved, not measured: its note runs from one line to two (three on a phone), and
+	   the stage must not ride up and down as the steps change underneath it. The em fallbacks are two and
+	   three lines at the 1.5 line-height; where lh is known, reserve exactly that many lines. */
 	.caption {
+		height: 3em;
+		height: 2lh;
+		display: grid;
+		align-content: center;
 		justify-self: center;
 		max-width: 62ch;
 		margin: 0;
@@ -123,6 +130,13 @@
 		font-size: clamp(14px, 1.4vw, 17px);
 		line-height: 1.5;
 		text-align: center;
+	}
+
+	@media (width < 760px) {
+		.caption {
+			height: 4.5em;
+			height: 3lh;
+		}
 	}
 
 	.caption b {
