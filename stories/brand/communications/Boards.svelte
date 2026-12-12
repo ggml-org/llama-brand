@@ -163,7 +163,7 @@
 		--night-sky:
 			radial-gradient(ellipse 120% 60% at 50% 115%, rgb(46 70 104 / 0.35) 0%, transparent 70%),
 			linear-gradient(180deg, #0f1a2b 0%, #13213a 55%, #182a45 100%);
-		--cinder: var(--art-cinder); /* the accent orange and the .cpp of the logotype */
+		--cinder: var(--art-cinder); /* the accent orange; never in a logotype */
 		--ink: var(--sand-900);
 		--display: 'Llama Sans', var(--font-sans);
 		display: grid;

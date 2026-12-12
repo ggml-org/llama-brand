@@ -3,7 +3,8 @@
 The icon comes from svg/icon/icon-light.svg; the wordmark is "Llama" in Llama Sans Bold at its Display optical size
 (fonts/variable/LlamaSans[opsz,wght].ttf at wght 700, opsz 36) or "llama.cpp", always lowercase, in Llama Mono Bold
 (fonts/variable/LlamaMono[wght].ttf at wght 700), shaped with HarfBuzz (so kerning applies) and outlined, so the logo
-follows the fonts whenever they change. The icon is 520 px tall at the left of a 600 px lockup, and the lockup's
+follows the fonts whenever they change. A lockup is one colour, the icon and the whole name alike: ink for light
+grounds, light for dark ones. The icon is 520 px tall at the left of a 600 px lockup, and the lockup's
 proportion is the font's own lockup icon (U+E002, in both fonts): the icon 1.24 times the cap height, centred on the
 capitals, and the first letter as far after it as the glyph's advance puts it, so the lockup matches U+E002 typed
 before the name. Each cover
@@ -44,11 +45,10 @@ FIELD_MARGIN = 0.12
 OPTICAL_LIFT = 1 / 40
 OPTICAL_NUDGE = 1 / 100
 
-# colours: icon, wordmark, ".cpp", and the cover's field. The .cpp takes cinder, the brand's one accent orange
-# (art-cinder in the design system, oklch(0.68 0.18 46))
-CINDER = "#EE6C1E"
-LIGHT = dict(icon="#111111", word="#111111", cpp=CINDER, field="#FAFAFA")
-DARK = dict(icon="#FAFAFA", word="#FAFAFA", cpp=CINDER, field="#111111")
+# colours: the mark and the cover's field. A lockup is one colour: the icon and the whole name in ink on the light
+# field, in light on the dark one. No part of it takes another colour
+LIGHT = dict(mark="#111111", field="#FAFAFA")
+DARK = dict(mark="#FAFAFA", field="#111111")
 
 
 def icon_paths():
@@ -97,16 +97,14 @@ def proportions(font, text):
     return cap * k, ICON_TOP + ICON_SIZE / 2 + cap * k / 2, ICON_SIZE + ink_gap * k
 
 
-def wordmark(font, text, split, x, k, baseline):
-    """Two outlines of `text`, set from x on `baseline` at scale k: the characters before `split`, then the rest."""
+def wordmark(font, text, x, k, baseline):
+    """The outline of `text`, set from x on `baseline` at scale k, and where it ends."""
     gs, order = font.getGlyphSet(), font.getGlyphOrder()
-    ntos = lambda v: f"{v:.3f}".rstrip("0").rstrip(".")
-    pens = [SVGPathPen(gs, ntos=ntos), SVGPathPen(gs, ntos=ntos)]
-    for gid, cluster, offset, advance in shaped(font, text):
-        pen = pens[cluster >= split]
+    pen = SVGPathPen(gs, ntos=lambda v: f"{v:.3f}".rstrip("0").rstrip("."))
+    for gid, _, offset, advance in shaped(font, text):
         gs[order[gid]].draw(TransformPen(pen, (k, 0, 0, -k, x + offset * k, baseline)))
         x += advance * k
-    return [p.getCommands() for p in pens], x
+    return pen.getCommands(), x
 
 
 def lockup(name, colours, dx=0, dy=0):
@@ -119,12 +117,10 @@ def lockup(name, colours, dx=0, dy=0):
     x0 = word_left - font["glyf"][font.getGlyphOrder()[first]].xMin * k
     s = ICON_SIZE / 600
     group = f'<g transform="translate({dx} {dy})">'
-    group += "".join(f'<path transform="translate(0 {ICON_TOP}) scale({s:.6f})" d="{d}" fill="{colours["icon"]}"/>'
+    group += "".join(f'<path transform="translate(0 {ICON_TOP}) scale({s:.6f})" d="{d}" fill="{colours["mark"]}"/>'
                      for d in icon_paths())
-    (word, cpp), x = wordmark(font, text, 5, x0, k, baseline)
-    group += f'<path d="{word}" fill="{colours["word"]}"/>'
-    if cpp:
-        group += f'<path d="{cpp}" fill="{colours["cpp"]}"/>'
+    word, x = wordmark(font, text, x0, k, baseline)
+    group += f'<path d="{word}" fill="{colours["mark"]}"/>'
     return group + "</g>", round(x)
 
 
@@ -151,7 +147,7 @@ def write(path, text):
 
 if __name__ == "__main__":
     for mode, colours in (("light", LIGHT), ("dark", DARK)):
-        icon = "".join(f'<path d="{d}" fill="{colours["icon"]}"/>' for d in icon_paths())
+        icon = "".join(f'<path d="{d}" fill="{colours["mark"]}"/>' for d in icon_paths())
         write(os.path.join(ROOT, "svg", "icon", f"icon-{mode}-bg.svg"), on_field(icon, 600, 600, colours, OPTICAL_LIFT, OPTICAL_NUDGE))
     for name in ("llama", "llama-cpp"):
         for mode, colours in (("light", LIGHT), ("dark", DARK)):

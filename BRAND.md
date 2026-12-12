@@ -40,8 +40,10 @@ no one. The reasons are in Storybook's **Philosophy**.
 ## Names and lockups
 
 - **Llama** is the product: capital L, set in Llama Sans. It may go on any ground.
-- **llama.cpp** is the engine: always lowercase, set in Llama Mono Bold, with `.cpp` in cinder. It goes on the
-  neutral grounds only (light, dark).
+- **llama.cpp** is the engine: always lowercase, set in Llama Mono Bold. It goes on the neutral grounds only
+  (light, dark).
+- A logotype, the icon with a name, is always one colour: the icon and the whole name in ink (`#111111`) on light
+  grounds, in light (`#fafafa`) on dark ones. No part of it takes another colour, cinder included.
 - Both share one icon, the same glyph in both fonts. Use the lockup and icon files from the assets; never redraw,
   stretch, recolour (beyond ink and light) or outline them. In live text, the lockup is typed: U+E002 followed by
   the name, in the matching font (in Llama Mono at 90% of the size so its icon matches Llama's).
@@ -51,8 +53,9 @@ no one. The reasons are in Storybook's **Philosophy**.
 ## Type
 
 - **Llama Sans** for everything people read: headlines, ledes, body, captions. One variable font, weights 400 to
-  700, with optical sizes from 10 to 36 that the browser picks from the font size. Headlines Bold (700), tight
-  (letter-spacing -0.02em to -0.035em), line height 0.92 to 0.98.
+  700, with optical sizes from 10 to 36 that the browser picks from the font size. Headlines Bold (700), a little
+  tight, line height 0.92 to 0.98. From 36 px up they are set in the Display cut, whose letters already sit 0.025em
+  closer than text's, so a headline adds only -0.008em by hand (a figure -0.012em): about -0.035em in all.
 - **Llama Mono** only for what is code or data: commands, URLs and repo ids, figures in tables, and
   small uppercase labels (0.12em tracking). Never for headlines or running text.
 - Figures are tabular. A number in a piece is real and states its unit.
@@ -61,9 +64,9 @@ Sizes are multiples of the format's unit `u` (see Grid):
 
 | Role     | Size  | Notes                                                                |
 | -------- | ----- | -------------------------------------------------------------------- |
-| Display  | 3.2u  | Bold, line height 0.92, -0.035em. One statement, two to three lines. |
-| Headline | 2u    | Bold, line height 0.98, -0.02em.                                     |
-| Figure   | 5u    | Bold. One number that carries the piece.                             |
+| Display  | 3.2u  | Bold, line height 0.92, -0.008em. One statement, two to three lines. |
+| Headline | 2u    | Bold, line height 0.98, -0.008em.                                    |
+| Figure   | 5u    | Bold, -0.012em. One number that carries the piece.                   |
 | Lede     | 0.84u | Regular, muted ink, line height 1.3; larger for phones (see below).  |
 | Body     | 0.62u | Regular, line height 1.4.                                            |
 | Label    | 0.54u | Llama Mono Medium, uppercase, 0.12em tracking, muted.                |
@@ -80,7 +83,7 @@ out of room, tighten the tracking and leading first, then move the split between
 don't shrink the type.
 
 Type that has to hold more tracks tighter rather than shrinks: a lede set larger than 0.84u (up to 1u) at -0.015em
-and line height 1.25, a headline down to -0.035em, Mono at 0.6u and up at -0.02em to -0.03em. Never tighter than
+and line height 1.25, a headline down to -0.02em, Mono at 0.6u and up at -0.02em to -0.03em. Never tighter than
 that, and never looser than the defaults.
 
 ## Colour
@@ -97,7 +100,7 @@ accent.
 | Night sky | a deep blue gradient, darkest at the top | `#fafafa`  | Llama            | The product at night           |
 
 - **Cinder** (`art-cinder`, `oklch(0.68 0.18 46)`, #ee6c1e) is the one accent: one thing per piece, such as the
-  chosen path, the figure that matters, a tag, the `.cpp` of the logotype. Never a ground.
+  chosen path, the figure that matters, a tag. Never a ground, and never in a logotype.
 - **Art colours** (`art-day-sky`, `art-night-sky`, `art-cinder-light`) are for
   illustration and artwork details, never for grounds of whole pieces and never for text.
 - **No red.** Red is the UI's danger colour only.
@@ -200,6 +203,7 @@ phone that scanned it. It claims nothing about telemetry: the Mac app reports cr
 ## Rules
 
 - One accent per piece. If cinder is on the figure, it is not also on a chip.
+- A logotype is one colour: ink or light, the icon and the whole name alike.
 - Neutral grounds by default; the day and night skies for the product; sand for a warm, quiet piece.
 - Big type, to the point. A piece says one thing. When it doesn't fit, tighten the tracking before the type size.
 - The real product, the real commands and real numbers, never invented ones presented as real.

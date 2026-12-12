@@ -76,7 +76,7 @@
 								{:else if mark === 'Llama'}
 									<span class="lockup">{LOCKUP}Llama</span>
 								{:else}
-									<span class="lockup mono">{LOCKUP}llama<span class="cpp">.cpp</span></span>
+									<span class="lockup mono">{LOCKUP}llama.cpp</span>
 								{/if}
 							{:else}
 								<img alt="" class="mark" src={hfMark} />
@@ -255,8 +255,5 @@
 		letter-spacing: -0.01em;
 		line-height: 1;
 		white-space: nowrap;
-	}
-	.cpp {
-		color: var(--art-cinder);
 	}
 </style>

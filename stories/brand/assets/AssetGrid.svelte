@@ -179,7 +179,7 @@
 			title: 'Llama lockup'
 		},
 		{
-			note: 'The icon with llama.cpp in Llama Mono Bold, .cpp in cinder · SVG 3926 × 600, WebP and PNG at 2× · on neutral grounds only',
+			note: 'The icon with llama.cpp in Llama Mono Bold, in one colour · SVG 3926 × 600, WebP and PNG at 2× · on neutral grounds only',
 			rows: [{ assets: versions((m) => `lockup/llama-cpp/logo-llama-cpp-${m}`) }],
 			title: 'llama.cpp lockup'
 		}

@@ -110,7 +110,7 @@
 		font-size: calc(var(--u) * 2.8);
 	}
 	:global(.shape-square) .t-display {
-		font-size: calc(var(--u) * 2.2);
+		font-size: calc(var(--u) * 2);
 	}
 
 	:global(.shape-wide) .body {

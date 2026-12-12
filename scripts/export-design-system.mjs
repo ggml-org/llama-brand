@@ -186,7 +186,7 @@ function tokens() {
 			name,
 			value,
 			name === 'art-cinder'
-				? 'Cinder, the one accent: one thing per piece (the chosen path, the figure that matters, a tag, the .cpp of the logotype). Never a ground.'
+				? 'Cinder, the one accent: one thing per piece (the chosen path, the figure that matters, a tag). Never a ground, and never in a logotype.'
 				: 'An art colour, for illustration and artwork details. Never a ground for a whole piece, never text.'
 		);
 
@@ -250,19 +250,19 @@ function tokens() {
 		styles: [
 			style('display', u, 3.2, {
 				fontWeight: 700,
-				letterSpacing: '-0.035em',
+				letterSpacing: '-0.008em',
 				lineHeight: 0.92,
 				usage: 'Display, 3.2u: one statement, two or three lines.'
 			}),
 			style('headline', u, 2, {
 				fontWeight: 700,
-				letterSpacing: '-0.02em',
+				letterSpacing: '-0.008em',
 				lineHeight: 0.98,
 				usage: 'Headline, 2u.'
 			}),
 			style('figure', u, 5, {
 				fontWeight: 700,
-				letterSpacing: '-0.04em',
+				letterSpacing: '-0.012em',
 				lineHeight: 0.85,
 				usage: 'Figure, 5u: one number that carries the piece.'
 			}),
@@ -400,7 +400,7 @@ ${k.shape.map((s) => `- ${s}`).join('\n')}
 
 - Start from the format's unit: every size is a multiple of u (see the tokens' spacing notes), inside a margin of 2u
   and the platform's safe area.
-- One accent: cinder on one thing only.
+- One accent: cinder on one thing only, and never in a logotype: a lockup is one colour, ink or light.
 - Real copy, real numbers, the real product. Model makers by name, never their logos.
 
 ## In the Storybook
@@ -492,7 +492,7 @@ const COVER = `<!-- @dsCard height=300 -->
 		margin: 0;
 		color: var(--neutral-950);
 		font: 700 120px / 0.92 "Llama Sans", system-ui, sans-serif;
-		letter-spacing: -0.035em;
+		letter-spacing: -0.008em;
 	}
 	p {
 		margin: 12px 0 0;
@@ -780,7 +780,7 @@ if (args[0] === 'index') {
 
 	write(
 		'assets/Logos/README.md',
-		'# Logos\n\nThe icon and the two lockups, as they are: `-light` is the ink mark for light grounds, `-dark` the light mark for dark grounds, `-bg` with its own ground. Llama goes on any ground; llama.cpp on light and dark only. Never redraw, recolour or outline them.\n\nThe app icon (`app-icon-light.svg`, `app-icon-dark.svg`) is for Llama as a thing in a piece, such as a node in a diagram: the tile as the app ships it, its corners at 22.5% of its side and the icon at 67% of it, optically centred. Use it at about 2.4u with at least 1u clear round it; never draw a square round the icon instead.\n'
+		'# Logos\n\nThe icon and the two lockups, as they are: `-light` is the ink mark for light grounds, `-dark` the light mark for dark grounds, `-bg` with its own ground. Llama goes on any ground; llama.cpp on light and dark only. Each is one colour, the icon and the whole name alike: no part of a lockup takes another colour, cinder included. Never redraw, recolour or outline them.\n\nThe app icon (`app-icon-light.svg`, `app-icon-dark.svg`) is for Llama as a thing in a piece, such as a node in a diagram: the tile as the app ships it, its corners at 22.5% of its side and the icon at 67% of it, optically centred. Use it at about 2.4u with at least 1u clear round it; never draw a square round the icon instead.\n'
 	);
 	write(
 		'assets/Motifs/README.md',

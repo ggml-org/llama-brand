@@ -26,7 +26,7 @@ def avatar(size, colours):
     side = size * AVATAR_ICON
     s, x = side / 600, (size - side) / 2
     x, y = x - side * OPTICAL_NUDGE, x - side * OPTICAL_LIFT
-    icon = "".join(f'<path d="{d}" fill="{colours["icon"]}"/>' for d in icon_paths())
+    icon = "".join(f'<path d="{d}" fill="{colours["mark"]}"/>' for d in icon_paths())
     return svg(size, size, f'<rect width="{size}" height="{size}" fill="{colours["field"]}"/>\n'
                            f'<g transform="translate({x:.3f} {y:.3f}) scale({s:.6f})">{icon}</g>')
 
