@@ -653,13 +653,13 @@ def raise_caps(font, d):
 # Each group is (left letters, right letters, value); accented forms of each letter are included.
 # Every version applies them, scaled by its "pairs" setting.
 PAIR_KERN = [
-    ("a", "nmrp", -19), ("a", "bhklij", -12), ("a", "u", -24), ("a", "s", -14),  # a's straight stem sits loose
+    ("a", "nmrp", -19), ("a", "bhklij", -12), ("a", "u", -30), ("a", "s", -14),  # a's straight stem sits loose
     ("id", "nmrp", -18), ("nmh", "ij", -12),                                      # i, d and stems before n / i
     ("u", "nmrpu", -15), ("ug", "a", -16),
     ("S", "a", -12),
     ("L", "l", 12),                                                               # L|l a little more room
     ("nmh", "bhkl", -12),                                                         # stems before ascenders
-    ("u", "bhkl", -16),                                                           # u's stem before ascenders: bulk, haul
+    ("u", "bhkl", -22),                                                           # u's stem before ascenders: bulk, haul
     ("HIMN", "nmrp", -20),                                                        # straight capitals, then n
     ("HIMN", "K", -16),
     ("OQD", "HIMNBEFLPR", -20),                                                   # round capitals, then stems
@@ -670,7 +670,8 @@ PAIR_KERN = [
     ("K", "a", 14), ("k", "a", 8),                                                # the leg's tip, then a's low bowl
     ("a", "f", -38), ("q", "u", -16),                                             # stems that sat apart
     ("f", "bhk", 16), ("f", "j", 10),                                             # f's bar, then a stem
-    ("f", "a", 20),                                                               # f's arm over a's top terminal
+    ("f", "a", 28),                                                               # f's arm over a's top terminal
+    ("f", "t", 12), ("l", "t", 12),                                               # crossbars that crowded: after, default
     ("r", "tf", 20),                                                              # r's arm, then a crossbar
     ("nmhi", "x", 28), ("y", "x", 30),                                            # x after a stem, and after y
     ("7", "4", -20),
