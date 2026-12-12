@@ -23,7 +23,7 @@
 	{:else if brand === 'Llama'}
 		<span class="lockup">{LOCKUP}Llama</span>
 	{:else}
-		<span class="lockup mono">{LOCKUP}llama.cpp</span>
+		<span class="lockup mono">{LOCKUP}llama<span class="cpp">.cpp</span></span>
 	{/if}
 
 	{#if kicker}<span class="kicker">{kicker}</span>{/if}
@@ -53,6 +53,9 @@
 		font-family: var(--mono);
 		font-size: calc(var(--s) * 0.9);
 		letter-spacing: 0;
+	}
+	.cpp {
+		color: var(--art-cinder);
 	}
 	.icon {
 		font: 700 calc(var(--s) * 1.4) / 1 var(--sans);

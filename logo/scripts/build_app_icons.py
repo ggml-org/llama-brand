@@ -24,14 +24,14 @@ WINDOWS_ICON = 0.875  # the Windows app icon: transparent, a 1/16 margin all rou
 WINDOWS_TILE = 0.5  # on the Start and Store tiles, the icon at half the tile's height
 FAVICON = 0.96  # the web UI's favicon: the icon with a 2% margin all round (its PWA_ASSET_GENERATOR.FAVICON_PADDING)
 # the web UI's own colours (its pwa.constants.ts): the icon in ink on white, the dark favicon in light
-WEB = dict(mark="#111111", field="#FFFFFF")
-WEB_DARK = dict(mark="#FAFAFA")
+WEB = dict(icon="#111111", field="#FFFFFF")
+WEB_DARK = dict(icon="#FAFAFA")
 
 
 def icon(colours, cx, cy, side):
     """The icon, side across, centred on cx cy, lifted OPTICAL_LIFT of its height and nudged OPTICAL_NUDGE left."""
     x, y = cx - side / 2 - side * OPTICAL_NUDGE, cy - side / 2 - side * OPTICAL_LIFT
-    paths = "".join(f'<path d="{d}" fill="{colours["mark"]}"/>' for d in icon_paths())
+    paths = "".join(f'<path d="{d}" fill="{colours["icon"]}"/>' for d in icon_paths())
     return f'<g transform="translate({x:.3f} {y:.3f}) scale({side / 600:.6f})">{paths}</g>'
 
 

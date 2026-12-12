@@ -50,7 +50,7 @@
 			title: 'Gradients'
 		},
 		{
-			note: 'For shapes, numerals and accents, never for status and never red. Cinder is the one accent: the mark on a detail, and never part of a logotype.',
+			note: 'For shapes, numerals and accents, never for status and never red. Cinder is the one accent: the .cpp of the logotype and the mark on a detail.',
 			swatches: [
 				{ dark: true, name: 'Cinder', note: 'the accent · #ee6c1e', token: 'art-cinder' },
 				{ name: 'Cinder light', token: 'art-cinder-light' },

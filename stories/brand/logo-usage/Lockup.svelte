@@ -2,8 +2,8 @@
 	The two lockups, Llama (Llama Sans) and llama.cpp (Llama Mono), on one page: how each is built, drawn over the
 	brand's own files (the icon, the gap U+E002 builds in, the cap height or ascenders it centres on, the baseline,
 	and the clear space round it), how each is typed, the sizes they are set at, the grounds each goes on, what they
-	never do, and the files. A lockup is one colour, the icon and the whole name alike. The lockups in context follow, from IconUsage. It sits in the logo showcase's frame
-	(ShowcaseFrame), on its colours.
+	never do, and the files. A lockup is one colour, but for llama.cpp's .cpp in cinder. The lockups in context follow,
+	from IconUsage. It sits in the logo showcase's frame (ShowcaseFrame), on its colours.
 -->
 <script lang="ts">
 	import llamaDark from '../../../logo/svg/lockup/llama/logo-llama-dark.svg?url';
@@ -19,7 +19,7 @@
 	import IconUsage from './IconUsage.svelte';
 
 	// the files' drawing, in their own units (600 high), with the ink swapped for the text colour so it follows the
-	// theme
+	// theme; llama.cpp's .cpp keeps its cinder
 	const art = (raw: string) =>
 		raw
 			.replace(/^[\s\S]*?<svg[^>]*>/, '')
@@ -85,7 +85,7 @@
 
 {#snippet llama()}<span class="mark sans">&#xE002;Llama</span>{/snippet}
 
-{#snippet cpp()}<span class="mark mono">&#xE002;llama.cpp</span>{/snippet}
+{#snippet cpp()}<span class="mark mono">&#xE002;llama<span class="cpp">.cpp</span></span>{/snippet}
 
 <p class="kicker">The lockups · Llama and llama.cpp</p>
 
@@ -193,11 +193,14 @@
 
 		<dt>llama.cpp</dt>
 
-		<dd>Llama Mono Bold, always lowercase</dd>
+		<dd>Llama Mono Bold, always lowercase; .cpp in cinder, #EE6C1E, the brand's one accent</dd>
 
 		<dt>Colour</dt>
 
-		<dd>One for the icon and the whole name: ink, #111111, or white, #FAFAFA</dd>
+		<dd>
+			One for the icon and the whole name: ink, #111111, or white, #FAFAFA. Only llama.cpp's .cpp is
+			cinder
+		</dd>
 	</dl>
 </section>
 
@@ -227,10 +230,10 @@
 	<h3>Colour and grounds</h3>
 
 	<p class="lead">
-		A lockup is always one colour, the icon and the whole name alike: ink on light grounds, white on
-		dark ones. No part of it takes another colour, cinder included. Both go on white, the greys and
-		ink. Only Llama goes on colour, on the day sky and the night sky; llama.cpp stays on neutral
-		grounds.
+		A lockup is one colour, the icon and the whole name alike: ink on light grounds, white on dark
+		ones. The one exception is llama.cpp's .cpp, in cinder; no other part of a lockup, and no other
+		lockup, takes another colour. Both go on white, the greys and ink. Only Llama goes on colour, on
+		the day sky and the night sky; llama.cpp stays on neutral grounds.
 	</p>
 
 	<div class="grounds" data-readme="lockup-grounds">
@@ -261,7 +264,7 @@
 
 		<figure>
 			<p class="cpp-size">
-				<span class="mark sans">&#xE002;llama.cpp</span>
+				<span class="mark sans">&#xE002;llama<span class="cpp">.cpp</span></span>
 			</p>
 
 			<figcaption>llama.cpp in Llama Sans: that face is Llama's</figcaption>
@@ -269,7 +272,7 @@
 
 		<figure>
 			<p class="cpp-size">
-				<span class="mark mono">&#xE002;LLAMA.CPP</span>
+				<span class="mark mono">&#xE002;LLAMA<span class="cpp">.CPP</span></span>
 			</p>
 
 			<figcaption>In capitals: llama.cpp is a command, typed as one</figcaption>
@@ -288,23 +291,23 @@
 		</figure>
 
 		<figure>
-			<p class="cpp-size">
-				<span class="mark mono">&#xE002;llama<span class="off">.cpp</span></span>
-			</p>
-
-			<figcaption>Part of the name in another colour: a lockup is one colour</figcaption>
-		</figure>
-
-		<figure>
-			<p><span class="mark sans"><span class="off">&#xE002;</span>Llama</span></p>
+			<p><span class="mark sans"><span class="cpp">&#xE002;</span>Llama</span></p>
 
 			<figcaption>The icon in another colour than the name</figcaption>
 		</figure>
 
 		<figure>
-			<p><span class="mark sans off">&#xE002;Llama</span></p>
+			<p class="cpp-size">
+				<span class="mark mono">&#xE002;llama<span class="off">.cpp</span></span>
+			</p>
 
-			<figcaption>In cinder, or any colour but ink and white</figcaption>
+			<figcaption>The .cpp in any colour but cinder</figcaption>
+		</figure>
+
+		<figure>
+			<p><span class="mark sans cpp">&#xE002;Llama</span></p>
+
+			<figcaption>Llama in cinder: only llama.cpp's .cpp takes it</figcaption>
 		</figure>
 
 		<figure style:background={DAY_SKY} style:color="#111111">
@@ -378,9 +381,12 @@
 	.mono {
 		font-family: var(--mono);
 	}
-	/* what a lockup never takes: a colour other than ink or white, here cinder, on a part of it or on all of it */
-	.off {
+	.cpp {
 		color: #ee6c1e;
+	}
+	/* a blue, for a .cpp in any colour but cinder */
+	.off {
+		color: #3b7dd8;
 	}
 	.cpp-size {
 		font-size: 0.9em;

@@ -328,12 +328,12 @@
 		<!-- the README banner, as on github.com/ggml-org/llama.cpp: the cover, 3:1, the lockup centred at its size -->
 		{#each ['dark', 'light'] as const as tone (tone)}
 			<div class="ctx banner mono {tone}" data-readme="banner-llama-cpp">
-				<span class="mark">llama.cpp</span>
+				<span class="mark">llama<span class="cpp">.cpp</span></span>
 			</div>
 		{/each}
 
 		<div class="ctx header mono" data-readme="lockup-in-context">
-			<span style:font-size="16.2px" class="mark">llama.cpp</span>
+			<span style:font-size="16.2px" class="mark">llama<span class="cpp">.cpp</span></span>
 
 			<span class="links">docs · server · cli</span>
 
@@ -353,7 +353,7 @@
 <span class="banner"> llama.cpp</span> b6123 · slot 0 ready, ctx 32768</pre>
 
 		<div class="ctx footer mono" data-readme="lockup-in-context">
-			<span style:font-size="11.7px" class="mark">llama.cpp</span>
+			<span style:font-size="11.7px" class="mark">llama<span class="cpp">.cpp</span></span>
 
 			<span class="links">MIT licence · ggml-org</span>
 		</div>
@@ -689,6 +689,9 @@
 		line-height: 1;
 		white-space: nowrap;
 	}
+	.ctx .cpp {
+		color: var(--art-cinder);
+	}
 	.ctx .links {
 		margin-left: auto;
 		font:
@@ -763,8 +766,8 @@
 	.terminal .prompt {
 		color: rgb(250 250 250 / 0.5);
 	}
-	/* the lockup in a terminal is one colour too: the output's own, in Bold */
 	.terminal .banner {
+		color: var(--art-cinder);
 		font-weight: 700;
 	}
 

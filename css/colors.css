@@ -34,8 +34,8 @@
 	--sand-400: oklch(0.72 0.025 76);
 	--sand-900: oklch(0.272 0.013 72);
 
-	/* the day sky and the night sky, from llama.app's light and dark hero, and cinder, the one accent orange
-	   (#ee6c1e). For shapes, figures and accents, never for status and never in a logotype */
+	/* the day sky and the night sky, from llama.app's light and dark hero, and cinder, the one accent orange: the .cpp
+	   of the llama.cpp logotype (#ee6c1e). For shapes, figures and accents, never for status */
 	--art-day-sky: oklch(0.78 0.075 245);
 	--art-night-sky: oklch(0.33 0.07 256);
 	--art-cinder: oklch(0.68 0.18 46);

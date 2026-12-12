@@ -1,7 +1,7 @@
 // Colour for communications (posters, the site, social): a neutral base of the design system's greys, and the Llama
 // palette (the day sky, the night sky, sand and cinder) on top of it. The UI itself
-// stays neutral and uses colour only for status (in the tokens; see DESIGN.md). Cinder, the accent orange, marks one
-// thing per piece and is never part of a logotype.
+// stays neutral and uses colour only for status (in the tokens; see DESIGN.md). Cinder, the accent orange, is also the .cpp of the
+// llama.cpp logotype.
 
 export interface Palette {
 	name: string;

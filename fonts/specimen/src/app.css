@@ -1,8 +1,8 @@
 /* A type designer's proof sheet: header with vertical metrics, live settings, interface samples,
    the glyph grid drawn on its guides, a tester, then the design notes. */
 /* Colours follow the llama.cpp web UI's design tokens (tools/ui, "Matte Glass"): its neutral surfaces, text and
-   lines, with a light value and a dark twin. Beyond them, only the brand's own colours: cinder, its
-   one accent orange, for marks, and llama.app's blue for guides. */
+   lines, with a light value and a dark twin. Beyond them, only the brand's own colours: the orange of the
+   Llama.cpp lockup for marks, and llama.app's blue for guides. */
 :root {
 	/* design-system primitives used here */
 	--ds-neutral-0: oklch(1 0 0);
@@ -17,7 +17,7 @@
 	--ds-neutral-950: oklch(0.145 0 0);
 	--brand-ink: #111111;
 	--brand-light: #fafafa;
-	--cinder: oklch(0.68 0.18 46); /* the brand's one accent orange */
+	--cinder: oklch(0.68 0.18 46); /* the brand's one accent orange, as in the .cpp of the llama.cpp logotype */
 	--sand: #efe9df;
 	--sand-ink: #2b2620;
 	--slate: #3a5878; /* a muted navy, between llama.app's hero blues */

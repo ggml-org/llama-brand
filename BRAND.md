@@ -40,10 +40,11 @@ no one. The reasons are in Storybook's **Philosophy**.
 ## Names and lockups
 
 - **Llama** is the product: capital L, set in Llama Sans. It may go on any ground.
-- **llama.cpp** is the engine: always lowercase, set in Llama Mono Bold. It goes on the neutral grounds only
-  (light, dark).
-- A logotype, the icon with a name, is always one colour: the icon and the whole name in ink (`#111111`) on light
-  grounds, in light (`#fafafa`) on dark ones. No part of it takes another colour, cinder included.
+- **llama.cpp** is the engine: always lowercase, set in Llama Mono Bold, with `.cpp` in cinder. It goes on the
+  neutral grounds only (light, dark).
+- A logotype, the icon with a name, is one colour: the icon and the whole name in ink (`#111111`) on light grounds,
+  in light (`#fafafa`) on dark ones. The one exception is llama.cpp's `.cpp`, in cinder; no other logotype, and
+  no other part of one, takes another colour.
 - Both share one icon, the same glyph in both fonts. Use the lockup and icon files from the assets; never redraw,
   stretch, recolour (beyond ink and light) or outline them. In live text, the lockup is typed: U+E002 followed by
   the name, in the matching font (in Llama Mono at 90% of the size so its icon matches Llama's).
@@ -100,7 +101,8 @@ accent.
 | Night sky | a deep blue gradient, darkest at the top | `#fafafa`  | Llama            | The product at night           |
 
 - **Cinder** (`art-cinder`, `oklch(0.68 0.18 46)`, #ee6c1e) is the one accent: one thing per piece, such as the
-  chosen path, the figure that matters, a tag. Never a ground, and never in a logotype.
+  chosen path, the figure that matters, a tag, the `.cpp` of the llama.cpp logotype. Never a ground, and in no
+  other logotype.
 - **Art colours** (`art-day-sky`, `art-night-sky`, `art-cinder-light`) are for
   illustration and artwork details, never for grounds of whole pieces and never for text.
 - **No red.** Red is the UI's danger colour only.
@@ -203,7 +205,7 @@ phone that scanned it. It claims nothing about telemetry: the Mac app reports cr
 ## Rules
 
 - One accent per piece. If cinder is on the figure, it is not also on a chip.
-- A logotype is one colour: ink or light, the icon and the whole name alike.
+- A logotype is one colour: ink or light, the icon and the whole name alike. Only llama.cpp's `.cpp` is cinder.
 - Neutral grounds by default; the day and night skies for the product; sand for a warm, quiet piece.
 - Big type, to the point. A piece says one thing. When it doesn't fit, tighten the tracking before the type size.
 - The real product, the real commands and real numbers, never invented ones presented as real.

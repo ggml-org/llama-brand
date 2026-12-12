@@ -186,7 +186,7 @@ function tokens() {
 			name,
 			value,
 			name === 'art-cinder'
-				? 'Cinder, the one accent: one thing per piece (the chosen path, the figure that matters, a tag). Never a ground, and never in a logotype.'
+				? 'Cinder, the one accent: one thing per piece (the chosen path, the figure that matters, a tag, the .cpp of the llama.cpp logotype). Never a ground, and in no other logotype.'
 				: 'An art colour, for illustration and artwork details. Never a ground for a whole piece, never text.'
 		);
 
@@ -400,7 +400,7 @@ ${k.shape.map((s) => `- ${s}`).join('\n')}
 
 - Start from the format's unit: every size is a multiple of u (see the tokens' spacing notes), inside a margin of 2u
   and the platform's safe area.
-- One accent: cinder on one thing only, and never in a logotype: a lockup is one colour, ink or light.
+- One accent: cinder on one thing only. A lockup is one colour, ink or light; only llama.cpp’s .cpp is cinder.
 - Real copy, real numbers, the real product. Model makers by name, never their logos.
 
 ## In the Storybook
@@ -780,7 +780,7 @@ if (args[0] === 'index') {
 
 	write(
 		'assets/Logos/README.md',
-		'# Logos\n\nThe icon and the two lockups, as they are: `-light` is the ink mark for light grounds, `-dark` the light mark for dark grounds, `-bg` with its own ground. Llama goes on any ground; llama.cpp on light and dark only. Each is one colour, the icon and the whole name alike: no part of a lockup takes another colour, cinder included. Never redraw, recolour or outline them.\n\nThe app icon (`app-icon-light.svg`, `app-icon-dark.svg`) is for Llama as a thing in a piece, such as a node in a diagram: the tile as the app ships it, its corners at 22.5% of its side and the icon at 67% of it, optically centred. Use it at about 2.4u with at least 1u clear round it; never draw a square round the icon instead.\n'
+		'# Logos\n\nThe icon and the two lockups, as they are: `-light` is the ink mark for light grounds, `-dark` the light mark for dark grounds, `-bg` with its own ground. Llama goes on any ground; llama.cpp on light and dark only. Each is one colour, the icon and the whole name alike, but for llama.cpp’s .cpp in cinder: no other part of a lockup takes another colour. Never redraw, recolour or outline them.\n\nThe app icon (`app-icon-light.svg`, `app-icon-dark.svg`) is for Llama as a thing in a piece, such as a node in a diagram: the tile as the app ships it, its corners at 22.5% of its side and the icon at 67% of it, optically centred. Use it at about 2.4u with at least 1u clear round it; never draw a square round the icon instead.\n'
 	);
 	write(
 		'assets/Motifs/README.md',
