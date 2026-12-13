@@ -59,7 +59,7 @@ int main(int argc, char ** argv) {
 		Where a Llama Sans change would make a letter wider or narrower, the drawing moves back to the
 		centre of its cell instead. The l keeps its serifs and G and S keep their width, so the letters
 		code needs to tell apart stay apart. The Llama icon sits in the font at U+E000, sized to the
-		cell.
+		cell, and at U+E003 at the cap height, like Llama Sans's U+E000, for headlines.
 	</p>
 </Section>
 

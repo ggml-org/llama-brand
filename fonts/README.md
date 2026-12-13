@@ -23,7 +23,7 @@ Llama Mono is the monospaced member, built from Geist Mono with Llama Sans's cha
 - No tracking or kerning: every character takes one cell.
 - The l keeps its serifs, so l, 1, I and | stay apart in code; G and S keep Geist Mono's width, which already fills the cell.
 - tt joins its crossbars with contextual alternates (`calt`) instead of kerning: a t before a t runs its bar to the cell's right edge, a t after one to its left edge.
-- The Llama icon at U+E000 fits the cell (480 units) and centres on half the cap height. The lockup icon at U+E002 is the one glyph off the cell: Llama Sans's, with the gap of Llama Sans Regular at opsz 16, drawn 1/0.9 times as large, so next to the same icon llama.cpp's name sets at 90% of Llama's: Llama Mono's letters are wider and heavier.
+- The Llama icon at U+E000 fits the cell (480 units) and centres on half the cap height, for terminals and code. U+E003 is Llama Sans's U+E000, exactly the cap height on the baseline, for headlines set in Llama Mono; it is wider than a cell. The lockup icon at U+E002 is off the cell too: Llama Sans's, with the gap of Llama Sans Regular at opsz 16, drawn 1/0.9 times as large, so next to the same icon llama.cpp's name sets at 90% of Llama's: Llama Mono's letters are wider and heavier.
 
 Geist Mono's coding ligatures (`->`, `=>`, `!==` …) stay, under `liga`, but keep one cell per character: Geist Mono swaps a whole sequence for one 600-unit glyph, which pulled the rest of the line left, so each ligature now puts back an empty spacer cell (`LIG`) for every character it replaced.
 
@@ -75,4 +75,4 @@ The scripts work from any folder; they find `fonts/` themselves.
 
 Llama Sans and Llama Mono are derived from [Geist and Geist Mono](https://github.com/vercel/geist-font), © 2024 The Geist Project Authors, and are released under the SIL Open Font License 1.1, like Geist. See [OFL.txt](OFL.txt).
 
-The Llama icon glyphs at U+E000, U+E001 and U+E002 are the ggml-org mark, not part of the OFL grant: it is licensed under CC BY-NC 4.0 with the permissions in [`BRAND-USAGE.md`](../BRAND-USAGE.md), which cover embedding the mark into fonts to refer to Llama.app and Llama.cpp.
+The Llama icon glyphs at U+E000, U+E001, U+E002 and U+E003 (Llama Mono's) are the ggml-org mark, not part of the OFL grant: it is licensed under CC BY-NC 4.0 with the permissions in [`BRAND-USAGE.md`](../BRAND-USAGE.md), which cover embedding the mark into fonts to refer to Llama.app and Llama.cpp.

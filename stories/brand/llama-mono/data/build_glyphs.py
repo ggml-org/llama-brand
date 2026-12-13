@@ -23,7 +23,7 @@ GROUPS = [("Uppercase", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"),
           ("Figures", "0123456789"),
           ("Punctuation & symbols", ".,:;!?'\"-–—()[]/&@#%*+=$€"),
           ("For code", "{}<>|\\~^`_"),
-          ("Llama icon · U+E000", "")]
+          ("Llama icon · U+E000, U+E003", "")]
 
 
 def bounds(font, ch):

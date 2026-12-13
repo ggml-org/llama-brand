@@ -19,8 +19,10 @@ deeper stem joins. What differs is what a monospace font needs:
   of the line a cell or more to the left. Each ligature now puts back an empty spacer cell (LIG) for every character
   it swallowed, before the ligature glyph, so `->` takes two cells, `!==` three, and columns stay in line.
 - The Llama icon at U+E000 fits the cell (Sans's is cap-height wide, more than a cell) and centres on half the cap
-  height, so it lines up with capitals.
-- The lockup icon at U+E002 is the one glyph off the cell: Llama Sans's, the capital icon with the lockup's gap,
+  height, so it lines up with capitals: the one for terminals and code.
+- U+E003 is Llama Sans's U+E000: the icon at exactly the cap height on the baseline, with the same sidebearings, for
+  headlines and titles set in Llama Mono. Like the lockup icon, it is wider than a cell.
+- The lockup icon at U+E002 is off the cell too: Llama Sans's, the capital icon with the lockup's gap,
   drawn 1 / LOCKUP_TEXT (0.9) times as large, so next to the same icon llama.cpp's name in Llama Mono sets a little
   smaller than Llama's in Llama Sans, which its wider, heavier letters need.
 - One version, set like Llama Sans UI: its descenders and its line box centred on the cap height.
@@ -48,6 +50,8 @@ DESCENDER = UI["descender"]                  # code is running text: the text si
 LINE = sans.LINE                             # and Llama Sans's line box, centred on the cap height
 LOCKUP_SPACE = 235 + UI["track"]             # Llama Sans's space at opsz 16 (Geist's 235, tracked), in U+E002's gap
 LOCKUP_ICON = f"uni{sans.LOCKUP_ICON_CODEPOINT:04X}"
+CAP_ICON_CODEPOINT = 0xE003                  # Llama Sans's U+E000 (cap height, on the baseline), off the cell
+CAP_ICON = f"uni{CAP_ICON_CODEPOINT:04X}"
 # Llama Mono's letters are wider and heavier than Llama Sans's, so in llama.cpp's lockup the name sets at LOCKUP_TEXT
 # of the size Llama's does next to the same icon: U+E002 is drawn, gap and all, 1 / LOCKUP_TEXT times Llama Sans's
 LOCKUP_TEXT = 0.9
@@ -174,6 +178,7 @@ def build_masters(var):
         notdef.coordinates.translate(((CELL - m["hmtx"][".notdef"][0]) // 2, 0))
         m["hmtx"][".notdef"] = (CELL, 0)
         sans.add_icon(m, cell=CELL)
+        sans.add_icon(m, codepoint=CAP_ICON_CODEPOINT)
         sans.add_icon(m, scale=sans.CAPITAL_ICON / LOCKUP_TEXT, codepoint=sans.LOCKUP_ICON_CODEPOINT,
                       right=(sans.CAPITAL_ICON_RIGHT + LOCKUP_SPACE) / LOCKUP_TEXT)
         add_spacer(m)
@@ -214,9 +219,9 @@ def ligature_spacing_fea(font):
 
 
 def check_cells(font):
-    """Every glyph is one cell wide, but the zero-width combining marks and the lockup icon."""
+    """Every glyph is one cell wide, but the zero-width combining marks and the cap-height and lockup icons."""
     marks = {g for g, c in font["GDEF"].table.GlyphClassDef.classDefs.items() if c == 3}
-    bad = {g: a for g, (a, _) in font["hmtx"].metrics.items() if a != CELL and not (a == 0 and g in marks) and g != LOCKUP_ICON}
+    bad = {g: a for g, (a, _) in font["hmtx"].metrics.items() if a != CELL and not (a == 0 and g in marks) and g not in (LOCKUP_ICON, CAP_ICON)}
     assert not bad, f"glyphs off the {CELL}-unit cell: {bad}"
 
 
