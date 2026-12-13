@@ -670,7 +670,7 @@ PAIR_KERN = [
     ("K", "a", 14), ("k", "a", 8),                                                # the leg's tip, then a's low bowl
     ("a", "f", -38), ("q", "u", -16),                                             # stems that sat apart
     ("f", "bhk", 16), ("f", "j", 10),                                             # f's bar, then a stem
-    ("f", "a", 22),                                                               # f's arm over a's top terminal
+    ("f", "a", 20),                                                               # f's arm over a's top terminal
     ("f", "t", 12), ("l", "t", 12),                                               # crossbars that crowded: after, default
     ("r", "tf", 20),                                                              # r's arm, then a crossbar
     ("nmhi", "x", 28), ("y", "x", 30),                                            # x after a stem, and after y
