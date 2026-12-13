@@ -119,20 +119,22 @@
 	white-space: pre-line;
 	text-wrap: balance;
 }
+/* headlines sit a little tight, no more: from 36px up the browser sets Llama Sans in its Display cut, whose letters
+   are already 0.025em closer than text's, so the scale adds only a little by hand (about -0.035em in all) */
 :where(.ground) :where(.t-headline) {
 	font-size: calc(var(--u) * 2);
 	line-height: 0.98;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.008em;
 }
 :where(.ground) :where(.t-display) {
 	font-size: calc(var(--u) * 3.2);
 	line-height: 0.92;
-	letter-spacing: -0.035em;
+	letter-spacing: -0.008em;
 }
 :where(.ground) :where(.t-figure) {
 	font-size: calc(var(--u) * 5);
 	line-height: 0.85;
-	letter-spacing: -0.04em;
+	letter-spacing: -0.012em;
 }
 :where(.ground) :where(.t-mono) {
 	margin: 0;

@@ -39,7 +39,7 @@
 	{overlay}
 	{tone}
 >
-	<div class="body">
+	<div class:billboard={format === 'billboard'} class="body">
 		<div class="text">
 			<PostHeader {...header} size={g.shape === 'wide' ? 1.2 : 0.9} />
 
@@ -110,6 +110,13 @@
 	:global(.shape-wide) .shot {
 		grid-column: 8 / -1;
 		align-self: start;
+	}
+	/* a billboard's headline is the largest for its width, and its app the smallest: the text takes one column more */
+	:global(.shape-wide) .billboard .text {
+		grid-column: 1 / 9;
+	}
+	:global(.shape-wide) .billboard .shot {
+		grid-column: 9 / -1;
 	}
 	/* on Windows the app opens over the taskbar, at the bottom of the screen */
 	:global(.shape-wide) .shot.windows {
