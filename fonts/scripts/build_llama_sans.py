@@ -702,6 +702,7 @@ DISPLAY_KERN = [  # the first three: SF at opsz 28
     ("VW", "-", -29), ("Y", ".,", -88), ("Y", "-", -73), ("r", "e", -15), ("r", "a", -21), ("r", "y", 16), ("y", "t", 8),
     ("t", "bhkl", 10),
     ("o", "w", 8), ("w", "ceo", 8), ("r", "vw", 14),  # w between rounds, and v, w after r's arm, a touch more open
+    ("vy", "cdegoq", 10), ("c", "cdegoq", 12),  # v, y's arms and c's terminals ran into a round: your, computer
 ]
 
 
