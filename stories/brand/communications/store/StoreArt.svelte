@@ -72,6 +72,6 @@
 	}
 	.name {
 		font: 700 calc(var(--u) * 3.2) / 0.92 var(--sans);
-		letter-spacing: -0.035em;
+		letter-spacing: -0.008em;
 	}
 </style>

@@ -41,7 +41,7 @@ import logo from '@ggml-org/llama-brand/logo/svg/lockup/llama/logo-llama-light.s
 |-------|------|
 | ![llama.cpp Light](./logo/svg/lockup/llama-cpp/logo-llama-cpp-light.svg) | ![llama.cpp Dark](./logo/svg/lockup/llama-cpp/logo-llama-cpp-dark.svg) |
 
-"Llama" is set in Llama Sans Bold and "llama.cpp" in Llama Mono Bold, always lowercase, with `.cpp` in cinder. The llama.cpp lockup always sits on a neutral ground; only the Llama lockup goes on colour.
+"Llama" is set in Llama Sans Bold and "llama.cpp" in Llama Mono Bold, always lowercase, with `.cpp` in cinder. A lockup is otherwise one colour, the icon and the whole name alike: ink on light grounds, light on dark ones. The llama.cpp lockup always sits on a neutral ground; only the Llama lockup goes on colour.
 
 ### Icon
 
@@ -103,20 +103,20 @@ Type U+E002 straight before the name, with no space, in Bold. Llama Mono's icon 
 
 12 px is the smallest either is set at. Below that, use the icon alone.
 
-### Grounds
+### Colour and grounds
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./readme/logo/lockup-grounds-dark.png">
   <img alt="Both lockups on white, ink, the day sky and the night sky; llama.cpp only on the neutral ones" src="./readme/logo/lockup-grounds-light.png">
 </picture>
 
-Both go on white, the greys and ink. Only Llama goes on colour, the day sky and the night sky.
+A lockup is one colour: ink (`#111111`) on light grounds, light (`#fafafa`) on dark ones. The one exception is llama.cpp's `.cpp`, in cinder; no other part of a lockup, and no other lockup, takes another colour. Both go on white, the greys and ink. Only Llama goes on colour, the day sky and the night sky.
 
 ### Never
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./readme/logo/lockup-never-dark.png">
-  <img alt="What the lockups never do: the wrong face, capitals, a space after the icon, distorted, two colours, llama.cpp on colour, effects" src="./readme/logo/lockup-never-light.png">
+  <img alt="What the lockups never do: the wrong face, capitals, a space after the icon, distorted, the icon or the whole lockup in another colour, the .cpp in a colour other than cinder, llama.cpp on colour, effects" src="./readme/logo/lockup-never-light.png">
 </picture>
 
 ### In context

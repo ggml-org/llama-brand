@@ -124,6 +124,13 @@
 	:global(.shape-wide) .text {
 		grid-area: 1 / 1 / 2 / var(--split);
 	}
+	/* a billboard's headline is the largest for its width, so the text takes one column more of the motif's */
+	:global(.shape-wide) .billboard .motif {
+		grid-column-start: calc(var(--split) + 1);
+	}
+	:global(.shape-wide) .billboard .text {
+		grid-column-end: calc(var(--split) + 1);
+	}
 	:global(.shape-wide) .plain .text {
 		grid-column: 1 / -1;
 	}
